@@ -4,8 +4,8 @@
   "description": "A chain-weaving roguelike that plays offline.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
+  "display": "fullscreen",
+  "orientation": "landscape",
   "background_color": "#15111d",
   "theme_color": "#15111d",
   "icons": [
