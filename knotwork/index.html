@@ -10,14 +10,15 @@
 html,body{background:#000;margin:0;overflow:hidden;overscroll-behavior:none;width:100%;height:100%;height:100dvh}
 body{--side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--end:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px))}
 #matte{position:absolute;inset:var(--end) var(--side);overflow:hidden;touch-action:manipulation}
+#clip{position:absolute;overflow:hidden;inset:0}
 iframe{position:absolute;top:50%;left:50%;border:0;display:block;transform-origin:0 0;background:#000}
 </style>
 </head>
 <body>
-<main id="matte"><iframe name="kdFixed" title="Knotwork Deep" allowfullscreen allow="fullscreen; autoplay" width="880" height="432"></iframe></main>
+<main id="matte"><div id="clip"><iframe name="kdFixed" title="Knotwork Deep" allowfullscreen allow="fullscreen; autoplay" width="880" height="432"></iframe></div></main>
 <script type="module">
-import {FRAME,BATTLE,fitStage} from './frame.js'
-const matte=document.querySelector('main'),frame=document.querySelector('iframe')
+import {FRAME,BATTLE,fitStage,snapBox} from './frame.js'
+const matte=document.querySelector('main'),clip=document.getElementById('clip'),frame=document.querySelector('iframe')
 const q=new URLSearchParams(location.search)
 const maps=q.get('map')==='1'
 const args=new URLSearchParams()
@@ -26,20 +27,31 @@ if(maps){
  if(!args.has('view'))args.set('view','act')
 }else {
  args.set('play','crossroads')
- if(q.get('play')==='cards')args.set('cards','1')
- else if(q.get('play')==='walk')args.set('walk','1')
- else if(['spoils','four'].includes(q.get('play')))args.set('spoils',q.get('play')==='four'?'4':'3')
- else if(['menus','deck','inventory','mapmenu','shop','event','treasure','quest','questend','egg','vault','shrine'].includes(q.get('play'))){
+ if(q.get('play')==='walk')args.set('walk','1')
+ else if(['spoils','four'].includes(q.get('play'))){
+  args.set('spoils',q.get('play')==='four'?'4':'3')
+  if(['pick','key'].includes(q.get('lock')))args.set('lock',q.get('lock')) // (the treasure locks: a Lockpick or a Key among the spoils)
+ }
+ else if(['menus','deck','inventory','mapmenu','shop','event','treasure','treasuremap','quest','questend','egg','vault','shrine'].includes(q.get('play'))){
   args.set('menus',q.get('play'))
+  for(const k of ['keys','picks'])if(q.get('play')==='treasure'&&/^[0-3]$/.test(q.get(k)||''))args.set(k,q.get(k))
   if(['warden','pyromancer','alchemist'].includes(q.get('hero')))args.set('hero',q.get('hero'))
   if(q.get('play')==='inventory'&&q.get('loadout')==='act4')args.set('loadout','act4')
+  if(q.get('play')==='mapmenu')for(const k of ['act','fork','met','gate','rooms'])if(/^[0-4]$/.test(q.get(k)))args.set(k,q.get(k))
  }
  else if(q.get('play')==='quick')args.set('quick','1')
 }
-if(!args.has('cards')&&/^[1-9][0-9]{3}$/.test(q.get('seed')))args.set('seed',q.get('seed'))
+if(/^[1-9][0-9]{3}$/.test(q.get('seed')))args.set('seed',q.get('seed'))
 let active=FRAME
 function fit(){
- const {scale,turn}=fitStage(matte.clientWidth,matte.clientHeight,active)
+ const {scale,turn,width,height}=fitStage(matte.clientWidth,matte.clientHeight,active)
+ // (2026-12-18) clipped to its box on whole screen pixels (frame.js snapBox): nothing of the game peeks in a part-covered edge row
+ const m=matte.getBoundingClientRect(),cx=m.left+m.width/2,cy=m.top+m.height/2
+ const b=snapBox(cx-width/2,cy-height/2,width,height,window.devicePixelRatio||1)
+ // (a layout unit, 1/64 px, can't always say a screen pixel: two of them in from each edge, so the clip, rounded out, stays on it)
+ const n=1/32,L=b.left-m.left+n,T=b.top-m.top+n
+ Object.assign(clip.style,{inset:'auto',left:L+'px',top:T+'px',width:(b.right-b.left-2*n)+'px',height:(b.bottom-b.top-2*n)+'px'})
+ Object.assign(frame.style,{left:(m.width/2-L)+'px',top:(m.height/2-T)+'px'})
  frame.style.transform='rotate('+(turn?90:0)+'deg) scale('+scale+') translate(-50%, -50%)'
 }
 fit()

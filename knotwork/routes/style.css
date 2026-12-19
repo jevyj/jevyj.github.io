@@ -70,7 +70,7 @@ footer:before{inset:0 0 auto;opacity:.71}
 .knot:after{transform:scale(-1)}
 .knot img{height:calc(5 * var(--u));filter:drop-shadow(0 2px 0 #0f0c14)}
 .wordmark{text-transform:uppercase;font-size:calc(11.3 * var(--u));letter-spacing:.007em;color:#8c542f;position:relative;text-shadow:0 .035em #512d26,0 .065em #1c1417,0 .105em #0e0b15,0 0 .5em #e7af4526}
-.wordmark:before{content:attr(data-title);position:absolute;inset:-.046em 0 .046em;text-shadow:none;background:linear-gradient(#fff8d4 13%,#fae896 37%,#f7ce76 49%,#dda95f 50%,#efbd69 68%,#ffe296 88%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.wordmark:before{content:attr(data-title);position:absolute;inset:-.046em 0 .046em;text-shadow:none;background:linear-gradient(#fff8d4 13%,#fae896 37%,#f7ce76 49%,#efbd69 68%,#ffe296 88%);background-clip:text;-webkit-background-clip:text;color:transparent}
 .party{gap:calc(1.4 * var(--u));margin-block:calc(2.3 * var(--u)) calc(3.4 * var(--u))}
 .delver{flex-direction:column;--scale:1}
 .stand{width:calc(12 * var(--u));position:relative;height:calc(11.5 * var(--u));isolation:isolate}
