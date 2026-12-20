@@ -619,9 +619,7 @@
     info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-12v2"/>')
   };
   var roomTypes = { ...types, mini: ["Miniboss", "ui_skull", "#ff8877"] };
-  var fire = svg('<path fill="#792e2b" d="M2 13V7h2v1h1V5h2V1h2v2h2v3h2v3h1v4h-2v2H4v-2Z"/><path fill="#ff732e" d="M3 12V9h2v1h1V6h2V3h1v3h2v2h1v3h1v2h-3v1H5v-2Z"/><path fill="#ffde60" d="M6 14v-3h2V8h1v2h1v2h1v2Z"/><path fill="#fff7bc" d="M7 14v-2h2v2Z"/>', "0 0 16 16", 'shape-rendering="crispEdges" class="pix fire"');
   function emblem(t) {
-    if (t === "rest") return fire;
     if (t === "event" || t === "hidden") return '<i class="question">' + (t === "event" ? "?" : "\u2248") + "</i>";
     return pixel(roomTypes[t]?.[1] || "ui_star", "emblem " + t);
   }

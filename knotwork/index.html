@@ -37,7 +37,7 @@ if(maps){
   for(const k of ['keys','picks'])if(q.get('play')==='treasure'&&/^[0-3]$/.test(q.get(k)||''))args.set(k,q.get(k))
   if(['warden','pyromancer','alchemist'].includes(q.get('hero')))args.set('hero',q.get('hero'))
   if(q.get('play')==='inventory'&&q.get('loadout')==='act4')args.set('loadout','act4')
-  if(q.get('play')==='mapmenu')for(const k of ['act','fork','met','gate','rooms'])if(/^[0-4]$/.test(q.get(k)))args.set(k,q.get(k))
+  if(q.get('play')==='mapmenu')for(const k of ['act','fork','met','gate','rooms','choose'])if(/^[0-4]$/.test(q.get(k)))args.set(k,q.get(k))
  }
  else if(q.get('play')==='quick')args.set('quick','1')
 }
