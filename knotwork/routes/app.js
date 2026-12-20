@@ -192,11 +192,11 @@
   var districts = {
     reed: ["The Reedbeds", "Reedcutters have left a fire burning along the trail.", "rest", "cypress", ["skeeter", "mudbug", "frogspawn"], "bogtroll", "A rustle in the reeds", "A reedcutter holds out a bundle of bitter herbs."],
     drowned: ["Drowned Village", "Trade on the high walk or follow the bells below.", "shop", "chapel", ["bogbody", "coon", "croaker"], "gator", "The chapel bell", "A rope hangs from the bell tower. Something stirs in the nave."],
-    hollow: ["Mudbug Hollow", "The Mudbug Matron guards the burrows.", "elite", "ashfringe", ["mudbug", "mudbug", "raftspider"], "matron", "The empty shell", "Freshly shed claws line the banks of a deep burrow."],
+    hollow: ["Mudbug Hollow", "Something large guards the burrows.", "elite", "ashfringe", ["mudbug", "mudbug", "raftspider"], "matron", "The empty shell", "Freshly shed claws line the banks of a deep burrow."],
     still: ["Old Distillery", "Brew a tonic at the abandoned copper stills.", "brew", "home", ["gremlin", "gastoad", "coon"], "distiller", "A copper kettle", "A suspiciously sweet brew bubbles over a blue flame."],
     black: ["Blackwater Crossing", "A strong current guards a chest on the far bank.", "chest", "dead", ["lamprey", "snapper", "raftspider"], "gator", "A drifting skiff", "Something glitters beneath a torn fishing net."],
     lantern: ["Lantern Marsh", "Follow the moths to strange encounters.", "event", "cypress", ["lunamoth", "croaker", "gastoad"], "hermit", "The moth keeper", "A keeper is catching the pale moths in small glass jars."],
-    grove: ["The Rotting Grove", "A Bog Troll lurks among the roots of the old trees.", "elite", "ashfringe", ["mossback", "bogbody", "gastoad"], "bogtroll", "The hollow oak", "Fresh sap runs down the bark. You hear a tapping inside."],
+    grove: ["The Rotting Grove", "Something lurks among the roots of the old trees.", "elite", "ashfringe", ["mossback", "bogbody", "gastoad"], "bogtroll", "The hollow oak", "Fresh sap runs down the bark. You hear a tapping inside."],
     market: ["Stiltwater Market", "Find merchants along the boardwalks.", "shop", "tavern", ["coon", "giltnewt", "gremlin"], "distiller", "The ferryman", "A boatman offers a pouch of coins for a drop of blood."],
     mill: ["Siltwater Mill", "Find a warm bed or salvage grain from the mill.", "rest", "fields", ["frogspawn", "snapper", "skeeter"], "hermit", "The mill wheel", "The last miller left a bag of provisions in the loft."]
   };

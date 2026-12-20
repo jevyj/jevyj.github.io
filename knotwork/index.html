@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Knotwork">
+<meta name="application-name" content="Knotwork Deep">
 <meta name="theme-color" content="#000000">
 <title>Knotwork Deep · Crossroads</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="game/apple-touch-icon.png">
 <link rel="icon" href="game/favicon-32.png">
 <style>
 html,body{background:#000;margin:0;overflow:hidden;overscroll-behavior:none;width:100%;height:100%;height:100dvh}
@@ -42,6 +49,8 @@ if(maps){
  else if(q.get('play')==='quick')args.set('quick','1')
 }
 if(/^[1-9][0-9]{3}$/.test(q.get('seed')))args.set('seed',q.get('seed'))
+// (2026-12-20 14:29) Megan's journal is hidden for now (still/journal.js JOURNAL_ON): ?journal=1 shows it
+if(!maps&&q.get('journal')==='1')args.set('journal','1')
 let active=FRAME
 function fit(){
  const {scale,turn,width,height}=fitStage(matte.clientWidth,matte.clientHeight,active)
