@@ -51,6 +51,7 @@ if(maps){
 if(/^[1-9][0-9]{3}$/.test(q.get('seed')))args.set('seed',q.get('seed'))
 // (2026-12-20 14:29) Megan's journal is hidden for now (still/journal.js JOURNAL_ON): ?journal=1 shows it
 if(!maps&&q.get('journal')==='1')args.set('journal','1')
+if(!maps&&/^[01]$/.test(q.get('turncycle')||''))args.set('turncycle',q.get('turncycle'))
 let active=FRAME
 function fit(){
  const {scale,turn,width,height}=fitStage(matte.clientWidth,matte.clientHeight,active)
