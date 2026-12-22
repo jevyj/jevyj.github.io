@@ -1,8 +1,8 @@
-// Knotwork Deep 8.306.64: Crossroads is the game here now, straight from the site, with no offline copy (Jevan 2026-12-18).
+// Knotwork Deep 8.306.64.1: Crossroads is the game here now, straight from the site, with no offline copy (Jevan 2026-12-18).
 // The offline app's service worker retires: the game's caches go, it unregisters, and open windows load again from the network.
 // Nothing registers this file; a copy installed before 8.306.2 updates to it on its next visit. (The name below carries the
 // version for the deploy scripts' guard and the Patch notes workflow.)
-const CACHE = 'knotwork-8.306.64-retired';
+const CACHE = 'knotwork-8.306.64.1-retired';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
