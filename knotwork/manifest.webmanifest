@@ -1,7 +1,7 @@
 {
   "name": "Knotwork Deep",
   "short_name": "Knotwork",
-  "description": "A chain-weaving roguelike.",
+  "description": "A roguelike card game.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
