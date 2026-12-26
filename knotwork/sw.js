@@ -1,6 +1,6 @@
-// Knotwork Deep 8.409, Open Field: straight from the site, with no offline copy. Nothing registers this file; a copy installed before 8.306.2 updates
+// Knotwork Deep 8.410, Open Field: straight from the site, with no offline copy. Nothing registers this file; a copy installed before 8.306.2 updates
 // to it on its next visit, clears the game's caches and unregisters. (The name below carries the version for the deploy scripts' guard.)
-const CACHE = 'knotwork-8.409-retired';
+const CACHE = 'knotwork-8.410-retired';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
