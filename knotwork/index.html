@@ -45,6 +45,7 @@ if(maps){
   if(['warden','pyromancer','alchemist'].includes(q.get('hero')))args.set('hero',q.get('hero'))
   if(q.get('play')==='inventory'&&q.get('loadout')==='act4')args.set('loadout','act4')
   if(q.get('play')==='mapmenu')for(const k of ['act','fork','met','gate','rooms','choose'])if(/^[0-4]$/.test(q.get(k)))args.set(k,q.get(k))
+  if(q.get('play')==='mapmenu'&&/^[0-9]{1,9}$/.test(q.get('deal')||''))args.set('deal',q.get('deal')) // (8.425: the seed that link's act is dealt from)
  }
  else if(q.get('play')==='quick')args.set('quick','1')
 }
