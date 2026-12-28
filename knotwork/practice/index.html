@@ -195,7 +195,7 @@ iframe{position:absolute;border:0;display:block;transform-origin:0 0;background:
 </section>
 <div id="phone" hidden>
   <div id="clip"></div>
-  <div id="wait" role="status"><div><span id="said">Loading…</span><small id="more-said">25 MB the first time.</small><small class="turn">Turn your phone sideways to play.</small><button class="shut" id="leave" type="button">Back</button></div></div>
+  <div id="wait" role="status"><div><span id="said">Loading…</span><small id="more-said">The first time: 5 MB, then 13 MB of pictures while you play.</small><small class="turn">Turn your phone sideways to play.</small><button class="shut" id="leave" type="button">Back</button></div></div>
 </div>
 <div id="probe"></div>
 <script type="module">
@@ -359,7 +359,7 @@ const past = (how, state, url) => { try { history[how](state, '', url) } catch {
 const isUp = game => { try { return !!game.contentWindow.__KD__ } catch { return false } }
 function waitFor(game) {
   $('said').textContent = 'Loading…'
-  $('more-said').textContent = '25 MB the first time.'
+  $('more-said').textContent = 'The first time: 5 MB, then 13 MB of pictures while you play.'
   $('wait').classList.remove('stuck')
   let loaded = 0
   game.addEventListener('load', () => { loaded = Date.now() })
